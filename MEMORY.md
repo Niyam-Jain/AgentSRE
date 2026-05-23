@@ -1,7 +1,10 @@
 # AgentSRE — Project Memory
 
 ## Last updated
-2026-05-22 20:30 UTC
+2026-05-22 21:00 UTC
+
+## GitHub repository
+https://github.com/Niyam-Jain/AgentSRE (public)
 
 ## Project status
 - Core agent engine: COMPLETE
@@ -12,9 +15,9 @@
 - 7 demo scenarios (4 standard + 3 showcase): COMPLETE
 - Datadog LLM Observability instrumentation: COMPLETE
 - 42 tests across all modules: COMPLETE
-- MEMORY.md: IN PROGRESS (this file)
-- README.md: PENDING
-- GitHub push: PENDING
+- MEMORY.md: COMPLETE
+- README.md: COMPLETE (comprehensive, all sections)
+- GitHub push: COMPLETE (62 files, initial commit 0539244)
 
 ## Architecture summary
 
@@ -188,3 +191,7 @@ All configuration is via environment variables loaded via Pydantic Settings from
 | 2026-05-22 | Added 3 new scenarios to demo/scenarios.json; total: 7 |
 | 2026-05-22 | Started local run: backend on :8000, frontend on :5174, ClickHouse pending Docker |
 | 2026-05-22 | Created MEMORY.md (this file) |
+| 2026-05-22 | Created comprehensive README.md (all sections, ~400 lines) |
+| 2026-05-22 | Initialized git repo inside AgentSRE/ (was rooted at home dir) |
+| 2026-05-22 | Pushed 62 files to https://github.com/Niyam-Jain/AgentSRE (public) |
+| 2026-05-22 | Added 10 GitHub topics: ai-agent, site-reliability-engineering, incident-response, datadog, clickhouse, react, fastapi, hackathon, llm, devops |
