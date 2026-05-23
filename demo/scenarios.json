@@ -1,0 +1,81 @@
+{
+  "scenarios": [
+    {
+      "id": "db_driver_regression",
+      "name": "Database driver regression",
+      "description": "pg-driver v4.2.1 connection pool leak causing payment-service latency spike",
+      "alert": {
+        "service": "payment-service",
+        "metric": "trace.fastapi.request.duration.by.service.99p",
+        "value": 5200,
+        "threshold": 2000
+      }
+    },
+    {
+      "id": "cert_expiry",
+      "name": "Certificate expiry",
+      "description": "Expired TLS certificate causing auth-service 503 errors",
+      "alert": {
+        "service": "auth-service",
+        "metric": "trace.fastapi.request.errors.rate",
+        "value": 0.45,
+        "threshold": 0.05
+      }
+    },
+    {
+      "id": "rate_limit",
+      "name": "Upstream rate limit change",
+      "description": "Third-party payment processor lowered rate limits causing 429 responses",
+      "alert": {
+        "service": "api-gateway",
+        "metric": "http.status_code.429.count",
+        "value": 342,
+        "threshold": 10
+      }
+    },
+    {
+      "id": "memory_leak",
+      "name": "Memory leak in search cache",
+      "description": "Unbounded LRU cache growth causing search-service OOM kills",
+      "alert": {
+        "service": "search-service",
+        "metric": "system.mem.used.pct",
+        "value": 94.5,
+        "threshold": 80.0
+      }
+    },
+    {
+      "id": "cascading_dns",
+      "name": "Cascading DNS failure",
+      "description": "Notification-service email failures caused by CoreDNS overload from search-service reindex",
+      "alert": {
+        "service": "notification-service",
+        "metric": "notification.delivery.error_rate",
+        "value": 0.78,
+        "threshold": 0.05
+      }
+    },
+    {
+      "id": "phantom_latency",
+      "name": "Phantom latency (no errors, no deploys)",
+      "description": "Payment-service gradual latency increase caused by Redis evictions from order-service cache bloat",
+      "alert": {
+        "service": "payment-service",
+        "metric": "trace.fastapi.request.duration.by.service.99p",
+        "value": 1800,
+        "threshold": 500
+      }
+    },
+    {
+      "id": "time_bomb",
+      "name": "Delayed deployment failure (JWT key rotation)",
+      "description": "Auth-service 403 errors starting 4 hours after deployment due to JWT signing key grace period expiry",
+      "alert": {
+        "service": "auth-service",
+        "metric": "auth.request.error_rate",
+        "value": 0.43,
+        "threshold": 0.05
+      }
+    }
+  ]
+}
